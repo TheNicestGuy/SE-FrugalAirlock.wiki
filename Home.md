@@ -2,7 +2,7 @@ This wiki contains the documentation engineers need to use TNG's Frugal Airlock 
 
 # Contents
 
-1. Guiding principles
+1. [Guiding Principles](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Guiding-Principles)
 
 2. Terminology
 
@@ -11,3 +11,5 @@ This wiki contains the documentation engineers need to use TNG's Frugal Airlock 
 4. How to configure an airlock - Basics
 
 5. How to enhance an airlock
+
+[[>> NEXT : Guiding Principles]](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Guiding-Principles)
