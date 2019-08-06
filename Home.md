@@ -1,4 +1,13 @@
-Welcome to the SE-FrugalAirlock wiki!
+This wiki contains the documentation engineers need to use TNG's Frugal Airlock to control their own airlock constructions.
 
-Instructions on how to configure the script are here:
-[Config](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Config)
+# Contents
+
+1. Guiding principles
+
+2. Terminology
+
+3. How to build an airlock - Basics
+
+4. How to configure an airlock - Basics
+
+5. How to enhance an airlock
