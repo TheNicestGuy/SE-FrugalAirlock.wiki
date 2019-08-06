@@ -1,3 +1,5 @@
+[[>> NEXT : Guiding Principles]](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Guiding-Principles)
+
 This wiki contains the documentation engineers need to use TNG's Frugal Airlock to control their own airlock constructions.
 
 # Contents
