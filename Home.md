@@ -1,4 +1,4 @@
-[[>> NEXT : Guiding Principles]](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Guiding-Principles)
+[[>> NEXT : Guiding Principles]](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/1.-Guiding-Principles)
 
 This wiki contains the documentation that explains how engineers can use TNG's Frugal Airlock script to control their own airlock constructions.
 
@@ -14,4 +14,4 @@ This wiki contains the documentation that explains how engineers can use TNG's F
 
 5. How to enhance an airlock
 
-[[>> NEXT : Guiding Principles]](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Guiding-Principles)
+[[>> NEXT : Guiding Principles]](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/1.-Guiding-Principles)
