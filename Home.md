@@ -4,7 +4,7 @@ This wiki contains the documentation that explains how engineers can use TNG's F
 
 # Contents
 
-1. [Guiding Principles](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Guiding-Principles)
+1. [Guiding Principles](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/1.-Guiding-Principles)
 
 2. [Terminology](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/2.-Terminology)
 
