@@ -12,7 +12,7 @@ Forces the script to completely forget, then rediscover, one or all airlocks. Th
 
 It's advisable to always surround `airlockname` in double quotes (`rediscover "My First Airlock"`), since names are allowed to contain whitespace. If the script has never heard of `airlockname` before, then `rediscover` will skip the "forget" step, but it will still attempt to discover a new airlock with that name.
 
-Run this command whenever you've made any of the following changes, because the script will generally not recognize them otherwise.
+Run this command whenever you've made any of the following changes, because the script will generally not recognize them otherwise. (However, performing a Recompile on the airlock controller will accomplish this as well.)
 * Changed anything in the `[TNGFrugalAirlock]` section of the CustomData of a functional airlock component
 * Added or removed functional components in an airlock
 * Added or removed an entire airlock
