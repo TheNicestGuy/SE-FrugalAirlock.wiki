@@ -1,6 +1,6 @@
 Listed here are the commands that the TNG's Frugal Airlock script will obey. If the script works perfectly as intended, you won't need these, but they can be useful for troubleshooting, and for integrating with other systems in ways I didn't anticipate.
 
-To issue these commands, just perform a Run action on the Programmable Block that serves as the airlock controller, providing the command and any of its arguments as the Argument of the Run action. This can be done manually from the controller's terminal screen (with the Argument field and the Run button), or from anywhere else that actions are triggered (e.g., hotkeys, Timer Blocks, Sensors, other Programmable Blocks).
+To issue a command, just perform a Run action on the Programmable Block that serves as the airlock controller, providing the command and any of its arguments as the Argument of the Run action. This can be done manually from the controller's terminal screen (with the Argument field and the Run button), or from anywhere else that actions are triggered (e.g., hotkeys, Timer Blocks, Sensors, other Programmable Blocks).
 
 The format of a command is always `commandname argument1 argument2 ... -switch1 -switch2 ...` The order of arguments and switches matters. Each command's description will denote non-mandatory arguments and switches with square brackets: `[optionalargument]`.
 
