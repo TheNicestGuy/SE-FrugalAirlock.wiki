@@ -1,0 +1,20 @@
+Listed here are the commands that the TNG's Frugal Airlock script will obey. If the script works perfectly as intended, you won't need these, but they can be useful for troubleshooting, and for integrating with other systems in ways I didn't anticipate.
+
+To issue these commands, just perform a Run action on the Programmable Block that serves as the airlock controller, providing the command and any of its arguments as the Argument of the Run action. This can be done manually from the controller's terminal screen (with the Argument field and the Run button), or from anywhere else that actions are triggered (e.g., hotkeys, Timer Blocks, Sensors, other Programmable Blocks).
+
+The format of a command is always `commandname argument1 argument2 ... -switch1 -switch2 ...` The order of arguments and switches matters. Each command's description will denote non-mandatory arguments and switches with square brackets: `[optionalargument]`.
+
+# `rediscover`
+
+Usage: `rediscover [airlockname]`
+
+Forces the script to completely forget, then rediscover, one or all airlocks. The `airlockname` argument specifies the airlock to rediscover. With no argument, all airlocks are affected. It's advisable to always surround `airlockname` in double quotes (`rediscover "My First Airlock"`), since names are allowed to contain whitespace.
+
+Run this command whenever you've made any of the following changes, because the script will generally not recognize them otherwise.
+* Changed anything in the `[TNGFrugalAirlock]` section of the CustomData of a functional airlock component
+* Added or removed functional components in an airlock
+* Added or removed an entire airlock
+
+It's also very useful as an initial troubleshooting step when something is going wrong that you don't yet understand.
+
+_Warning:_ `rediscover` is not mindful of an airlock's current state. If it affects an airlock while the airlock is in the middle of some function, the results are not entirely predictable. Nearby engineers should beware. However, `rediscover` will attempt to reset affected airlocks to their safest mode (i.e., pressure-matched with habitat and closed against vacuum) when it is done with discovery.
