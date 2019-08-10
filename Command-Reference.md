@@ -8,7 +8,9 @@ The format of a command is always `commandname argument1 argument2 ... -switch1 
 
 Usage: `rediscover [airlockname]`
 
-Forces the script to completely forget, then rediscover, one or all airlocks. The `airlockname` argument specifies the airlock to rediscover. With no argument, all airlocks are affected. It's advisable to always surround `airlockname` in double quotes (`rediscover "My First Airlock"`), since names are allowed to contain whitespace.
+Forces the script to completely forget, then rediscover, one or all airlocks. The `airlockname` argument specifies the airlock to rediscover. With no argument, all airlocks are affected.
+
+It's advisable to always surround `airlockname` in double quotes (`rediscover "My First Airlock"`), since names are allowed to contain whitespace. If the script has never heard of `airlockname` before, then `rediscover` will skip the "forget" step, but it will still attempt to discover a new airlock with that name.
 
 Run this command whenever you've made any of the following changes, because the script will generally not recognize them otherwise.
 * Changed anything in the `[TNGFrugalAirlock]` section of the CustomData of a functional airlock component
