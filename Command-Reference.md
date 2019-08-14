@@ -15,7 +15,7 @@ Instructs one airlock to transition to a specified mode. If the airlock is alrea
 * `OpenToVacuum` - Pressure-match the airlock chamber to the Vacuum. Open the Outer Doors. Lock the Inner Doors.
 * `Lockdown` - Lock all doors and completely depressurize the airlock. (This is largely a defensive option, not a normal airlock operation.)
 
-`airlockname` - Name of the single target airlock
+`airlockname` - Name of the single target airlock. Surround in double quotes if the name contains whitespace.
 
 `-cutinline` - By default, if the airlock already has a new mode queued up, this command will not queue an additional mode  change. It will emit a warning and do nothing. However, if the `-cutinline` switch is specified, this command will _replace_ the existing queued mode. To be clear, in all cases an airlock will never have more than one mode change queued.
 
