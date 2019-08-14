@@ -4,11 +4,15 @@ To issue a command, just perform a Run action on the Programmable Block that ser
 
 The format of a command is always `commandname argument1 argument2 ... -switch1 -switch2 ...` The order of arguments matters. Switches may appear anywhere. Each command's description will denote non-mandatory arguments and switches with square brackets: `[optionalargument]`.
 
+# `forcemode`
+
+TODO
+
 # `queuemode`
 
 Usage: `queuemode mode airlockname [gracedelay] [-cutinline]`
 
-Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then begin transitioning to the new mode.
+Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then begin transitioning to the new mode. Contrast with `(forcemode)[https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Command-Reference#forcemode]`.
 
 `mode` - The new mode to apply. Allowed values are
 * `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Lock the Outer Doors.
