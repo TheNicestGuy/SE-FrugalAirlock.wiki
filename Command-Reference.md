@@ -6,9 +6,9 @@ The format of a command is always `commandname argument1 argument2 ... -switch1 
 
 # `queuemode`
 
-Usage: `queuemode mode airlockname -cutinline`
+Usage: `queuemode mode airlockname [gracedelay] [-cutinline]`
 
-Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then immediately begin transitioning to the new mode.
+Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then begin transitioning to the new mode.
 
 `mode` - The new mode to apply. Allowed values are
 * `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Lock the Outer Doors.
@@ -16,6 +16,12 @@ Instructs one airlock to transition to a specified mode. If the airlock is alrea
 * `Lockdown` - Lock all doors and completely depressurize the airlock. (This is largely a defensive option, not a normal airlock operation.)
 
 `airlockname` - Name of the single target airlock. Surround in double quotes if the name contains whitespace.
+
+`gracedelay` - If the airlock is _not_ currently in transition (i.e., it is standing by), then `queuemode` will always cause an immediate transition to the new mode, regardless of `gracedelay`. If `gracedelay` is not specified, the airlock will behave the same way if it _is_ in transition when the `queuemode` command is given.
+
+However, if `gracedelay` is specified, then the airlock will pause this number of seconds between the end of its original transition and the beginning of the queued one. This can be very useful to minimize interference between multiple engineers using a single airlock.
+
+For example, imagine Engineer Wang is already in the airlock chamber, waiting to exit to the vacuum. The airlock is in transition to the `OpenToVacuum` mode. At the same time, Engineer Johnson wants to enter the airlock from the habitat, so he does something that sends a `queuemode OpenToHabitat "Cox Station Main Airlock"` command. With no `gracedelay`, the airlock would finish depressurizing, open the Outer Doors, but then immediately close them and start repressurizing, giving Wang no chance to get out. If the command were instead `queuemode OpenToHabitat "Cox Station Main Airlock" 5`, then Wang has five seconds to get out, and Johnson has five seconds to contemplate the vastness of the cosmos and double check that his visor is down.
 
 `-cutinline` - By default, if the airlock already has a new mode queued up, this command will not queue an additional mode  change. It will emit a warning and do nothing. However, if the `-cutinline` switch is specified, this command will _replace_ the existing queued mode. To be clear, in all cases an airlock will never have more than one mode change queued.
 
