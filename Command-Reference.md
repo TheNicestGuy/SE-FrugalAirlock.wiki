@@ -4,6 +4,21 @@ To issue a command, just perform a Run action on the Programmable Block that ser
 
 The format of a command is always `commandname argument1 argument2 ... -switch1 -switch2 ...` The order of arguments matters. Switches may appear anywhere. Each command's description will denote non-mandatory arguments and switches with square brackets: `[optionalargument]`.
 
+# `queuemode`
+
+Usage: `queuemode mode airlockname -cutinline`
+
+Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then immediately begin transitioning to the new mode.
+
+`mode` - The new mode to apply. Allowed values are
+* `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Lock the Outer Doors.
+* `OpenToVacuum` - Pressure-match the airlock chamber to the Vacuum. Open the Outer Doors. Lock the Inner Doors.
+* `Lockdown` - Lock all doors and completely depressurize the airlock. (This is largely a defensive option, not a normal airlock operation.)
+
+`airlockname` - Name of the single target airlock
+
+`-cutinline` - By default, if the airlock already has a new mode queued up, this command will not queue an additional mode  change. It will emit a warning and do nothing. However, if the `-cutinline` switch is specified, this command will _replace_ the existing queued mode. To be clear, in all cases an airlock will never have more than one mode change queued.
+
 # `rediscover`
 
 Usage: `rediscover [airlockname]`
