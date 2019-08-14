@@ -12,7 +12,7 @@ TODO
 
 Usage: `queuemode mode airlockname [gracedelay] [-cutinline]`
 
-Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then begin transitioning to the new mode. Contrast with `(forcemode)[https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Command-Reference#forcemode]`.
+Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then begin transitioning to the new mode. Contrast with [`forcemode`](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Command-Reference#forcemode) .
 
 `mode` - The new mode to apply. Allowed values are
 * `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Lock the Outer Doors.
