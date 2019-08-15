@@ -21,7 +21,7 @@ Instructs one airlock to transition to a specified mode. If the airlock is alrea
 
 `airlockname` - Name of the single target airlock. Surround in double quotes if the name contains whitespace.
 
-`gracedelay` - If the airlock is _not_ currently in transition (i.e., it is standing by), then `queuemode` will always cause an immediate transition to the new mode, regardless of `gracedelay`. If `gracedelay` is not specified, the airlock will behave the same way if it _is_ in transition when the `queuemode` command is given.
+`gracedelay` - If the airlock is _not_ currently in transition (i.e., it is standing by), then `queuemode` will always cause an immediate transition to the new mode, regardless of `gracedelay`. If `gracedelay` is not specified, and the airlock _is_ in transition, it will begin the new transition immediately upon completion of the old one.
 
 However, if `gracedelay` is specified, then the airlock will pause this number of seconds between the end of its original transition and the beginning of the queued one. This can be very useful to minimize interference between multiple engineers using a single airlock.
 
