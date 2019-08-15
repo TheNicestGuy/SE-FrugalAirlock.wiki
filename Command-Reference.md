@@ -57,4 +57,4 @@ Run this command whenever you've made any of the following changes, because the 
 
 It's also very useful as an initial troubleshooting step when something is going wrong that you don't yet understand.
 
-_Warning:_ `rediscover` is not mindful of an airlock's current state. If it affects an airlock while the airlock is in the middle of some function, the results are not entirely predictable. Nearby engineers should beware. However, `rediscover` will attempt to reset affected airlocks to their safest mode (i.e., pressure-matched with habitat and closed against vacuum) when it is done with discovery.
+_Warning:_ `rediscover` is not mindful of an airlock's current state. If it affects an airlock while the airlock is in the middle of some function, the results are not entirely predictable. Nearby engineers should beware. However, `rediscover` will attempt to reset affected airlocks to `OpenToHabitat` mode when it is done with discovery, as this is assumed to be the safest mode.
