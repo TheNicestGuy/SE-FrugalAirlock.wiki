@@ -10,11 +10,19 @@ Some commands take an airlock "mode" as an argument, which specifies one of seve
 
 * `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Close and lock the Outer Doors.
 * `OpenToVacuum` - Pressure-match the airlock chamber to the Vacuum. Open the Outer Doors. Close and lock the Inner Doors.
-* `Lockdown` - Close and lock all doors, and completely depressurize the airlock. (This is largely a defensive option, not a normal airlock operation.)
+* `Lockdown` - This is largely a defensive option, or a "keep out extreme danger" option, not a normal airlock operation. Close and lock all doors. Completely depressurize the airlock. Disable all airlock operation controls that were automatically configured. `Lockdown` can only be overridden manually, either by running a command directly from the controller, or by setting up an action against the controller from some block (e.g., Flight Seat, Button Panel) that is _not_ under the control of TNG's Frugal Airlock.
 
 # `forcemode`
 
-TODO
+Usage: `forcemode mode airlockname`
+
+Instructs one airlock to _immediately_ transition to a specified mode, regardless of its current state. The controller will attempt to do this as gracefully as possible, but it may prioritize frugality over safety in some situations. Nearby engineers should beware.
+
+`forcemode` also clears any upcoming modes that were queued with [`queuemode`](#queuemode). Once the forced mode is completely reached, the airlock will be on full standby.
+
+`mode` - The new mode to apply. See [Airlock Modes](#Airlock-Modes).
+
+`airlockname` - Name of the single target airlock. Surround in double quotes if the name contains whitespace.
 
 # `queuemode`
 
