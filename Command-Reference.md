@@ -4,6 +4,14 @@ To issue a command, just perform a Run action on the Programmable Block that ser
 
 The format of a command is always `commandname argument1 argument2 ... -switch1 -switch2 ...` The order of arguments matters. Switches may appear anywhere. Each command's description will denote non-mandatory arguments and switches with square brackets: `[optionalargument]`.
 
+# Airlock Modes
+
+Some commands take an airlock "mode" as an argument, which specifies one of several standard states an airlock can be in. The names and meanings of the modes are:
+
+* `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Close and lock the Outer Doors.
+* `OpenToVacuum` - Pressure-match the airlock chamber to the Vacuum. Open the Outer Doors. Close and lock the Inner Doors.
+* `Lockdown` - Close and lock all doors, and completely depressurize the airlock. (This is largely a defensive option, not a normal airlock operation.)
+
 # `forcemode`
 
 TODO
@@ -12,12 +20,9 @@ TODO
 
 Usage: `queuemode mode airlockname [gracedelay] [-cutinline]`
 
-Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then begin transitioning to the new mode. Contrast with [`forcemode`](https://github.com/TheNicestGuy/SE-FrugalAirlock/wiki/Command-Reference#forcemode) .
+Instructs one airlock to transition to a specified mode. If the airlock is already in transition, it will wait for that transition to complete first, then begin transitioning to the new mode. Contrast with [`forcemode`](#forcemode) .
 
-`mode` - The new mode to apply. Allowed values are
-* `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Lock the Outer Doors.
-* `OpenToVacuum` - Pressure-match the airlock chamber to the Vacuum. Open the Outer Doors. Lock the Inner Doors.
-* `Lockdown` - Lock all doors and completely depressurize the airlock. (This is largely a defensive option, not a normal airlock operation.)
+`mode` - The new mode to apply. See [Airlock Modes](#Airlock-Modes).
 
 `airlockname` - Name of the single target airlock. Surround in double quotes if the name contains whitespace.
 
