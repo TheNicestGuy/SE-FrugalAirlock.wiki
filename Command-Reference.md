@@ -34,9 +34,9 @@ Instructs one airlock to transition to a specified mode. If the airlock is alrea
 
 `airlockname` - Name of the single target airlock. Surround in double quotes if the name contains whitespace.
 
-`gracedelay` - Number of seconds to pause between mode transitions. If the airlock is _not_ currently in transition (i.e., it is standing by), then `queuemode` will always cause an immediate transition to the new mode, regardless of `gracedelay`. If `gracedelay` is not specified, and the airlock _is_ in transition, it will begin the new transition immediately upon completion of the old one.
+`gracedelay` - Number of seconds to pause between mode transitions. If not specified, the new transition will begin immediately upon completion of the last, or just immediately if the airlock is already standing by.
 
-However, if `gracedelay` is specified, then the airlock will pause this number of seconds between the end of its original transition and the beginning of the queued one. This can be very useful to minimize interference between multiple engineers using a single airlock.
+If `gracedelay` is specified, it is enforced even if the airlock is not currently in transition. That is, if the last transition finished too recently, the new transition will not begin until enough time has passed since it did. This can be very useful to minimize interference between multiple engineers using the same airlock.
 
 For example, imagine Engineer Wang is already in the airlock chamber, waiting to exit to the vacuum. The airlock is in transition to the `OpenToVacuum` mode. At the same time, Engineer Johnson wants to enter the airlock from the habitat, so he does something that sends a `queuemode OpenToHabitat "Cox Station Main Airlock"` command. With no `gracedelay`, the airlock would finish depressurizing, open the Outer Doors, but then immediately close them and start repressurizing, giving Wang no chance to get out. If the command were instead `queuemode OpenToHabitat "Cox Station Main Airlock" 5`, then Wang has five seconds to get out, and Johnson has five extra seconds to contemplate the vast emptiness of the cosmos and double check that his visor is down.
 
