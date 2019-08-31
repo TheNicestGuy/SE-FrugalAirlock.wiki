@@ -1,59 +1,40 @@
-# How to use the config data
+This is the complete reference to the INI elements that TNG's Frugal Airlock script will recognize when they are included in a block's CustomData. Whenever CustomData is changed, run a [`rediscover`](Command-Reference#rediscover) command on the controller to apply the changes.
 
-You configure TNG's Frugal Airlock script to work with your custom
-constructions by editing the CustomData fields of the individual blocks
-related to your airlocks. For each block, simply paste into the CustomData the
-text below the documentation, beginning with `[TNGFrugalAirlock]` and including
-everything beneath. Then customize the values to suit your layout. See the
-documentation of the individual config properties for guidance on
-customization, as well as on which blocks do and do not need this
-configuration.
+# Sections
 
-NOTE: Because of this approach, TNG's Frugal Airlock script will never care
-what names you give to your blocks or block groups, nor does it expect you to
-edit block or group names into the script itself. If you want to name
-everything after cartoon characters and change the names every day. Your
-airlocks will still function as long as the CustomData remains intact.
+## `[TNGFrugalAirlock]`
 
-# Requirements for a functioning airlock
+This section marks a block as participating in an airlock. The keys and values that follow define exactly how.
 
-TNG's Frugal Airlock script tries to leave you as much flexibility as possible
-in the physical design of your airlocks and the spaces around them.
-Nevertheless, there are a few absolute requirements for the script to function
-correctly. These are listed below, and further technical details are given in
-the documentation of individual configuration properties.
+This section is not used on the airlock controller itself. It is also not used on blocks that act as triggers to operate the airlock, because those are not self-configuring.
 
-Except where noted, multiple instances of each of these are allowed. This is
-not only because one script can operate multiple independent airlocks, but
-also to allow for larger-scale airlocks. Any blocks that are given the same
-role in the same airlock will be operated in concert.
+# Keys
 
-## "Controller"
+## `Airlock=`
 
-A single Programmable Block. There must be _EXACTLY ONE_
-   Programmable Block per construct<super>*</super> running TNG's Frugal Airlock script. Not
-   one per airlock, just one. A single script can operate multiple airlocks
-   independently.
+Defines the name of the airlock that the block belongs to. Using exactly the same value across blocks binds those blocks to work together as a unified airlock. Using different values will create separate airlocks that are operated independently by a single controller.
 
-   (Technically, a "construct" is defined as a grid plus all subgrids attached
-   to it by Rotor, Advanced Rotor, or Piston, but NOT by Connector or Landing
-   Gear. Grids merged with Merge Blocks are considered single grids, thus part
-   of the same construct.)
+**Section**: `[TNGFrugalAirlock]`
 
-## "Airlock"
+**Use on**: All blocks that have a functional role in an airlock, but _not_ the blocks that will be used to trigger airlock operation.
 
-An airtight chamber of (almost) any shape and size. It must
-   separate a "Vacuum" from a "Habitat", and it must be able to seal itself
-   off from both. Note that a "vacuum" is not required to be zero pressure.
-   It's only assumed to have a dangerously low concentration of oxygen.
-   Likewise, a "habitat" need not be 1.0 atmospheres, but it's assumed to have
-   a safe concentration of oxygen. (In game terms, 50% and up.)
+**Value**: Any single value you want. The name value can include white space characters, without enclosing it in quotes. However, the same value does need to be quoted when using it as a command argument.
 
-## "Outer Door"
+At this time, it is not possible to include a single block in multiple or all airlocks. This may change in the future to reduce redundancy.
 
-A door that provides an airtight seal between the Vacuum
-   and the Airlock when closed and allows engineers (or vehicles) to pass when
-   open.
+## `Role=`
+
+Defines the role the block will serve within its airlock.
+
+**Section**: `[TNGFrugalAirlock]`
+
+**Use on**: All blocks that have a functional role in an airlock, but _not_ the blocks that will be used to trigger airlock operation. Each possible value has different types of block that it can apply to, detailed below.
+
+`Role` may only be defined once for each block. However, any role may be given to multiple blocks within a single airlock. Blocks with the same role will be operated in concert.
+
+**Value**: One of the below.
+
+* OuterDoor: An airtight door that separates the Vacuum from the Chamber. "Door", "Sliding Door", and "Airtight
 
 ## "Inner Door"
 
