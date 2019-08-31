@@ -10,7 +10,7 @@ Some commands take an airlock "mode" as an argument, which specifies one of seve
 
 * `OpenToHabitat` - Pressure-match the airlock chamber to the Habitat. Open the Inner Doors. Close and lock the Outer Doors.
 * `OpenToVacuum` - Pressure-match the airlock chamber to the Vacuum. Open the Outer Doors. Close and lock the Inner Doors.
-* `Lockdown` - This is largely a defensive option, or a "keep out extreme danger" option, not a normal airlock operation. Close and lock all doors. Completely depressurize the airlock. Disable all airlock operation controls that were automatically configured. `Lockdown` cannot be overridden by any of an airlock's "built-in" controls that were configured by the script itself. You would need to change modes by issuing a command from elsewhere, such as directly from the airlock controller.
+* `Lockdown` - This is largely a defensive option, or a "keep out extreme danger" option, not a normal airlock operation. Close and lock all doors. Completely depressurize the airlock.
 
 # `forcemode`
 
