@@ -1,4 +1,4 @@
-Listed here are the commands that the TNG's Frugal Airlock script will obey. If the script works perfectly as intended, you won't need these, but they can be useful for troubleshooting, and for integrating with other systems in ways I didn't anticipate.
+Listed here are the commands that the TNG's Frugal Airlock script will obey. Use these to set up your operational triggers. They can be useful for troubleshooting, and for integrating with other systems in advanced ways.
 
 To issue a command, just perform a Run action on the Programmable Block that serves as the airlock controller, providing the command and any of its arguments as the Argument of the Run action. This can be done manually from the controller's terminal screen (with the Argument field and the Run button), or from anywhere else that actions are triggered (e.g., hotkeys, Timer Blocks, Sensors, other Programmable Blocks).
 
