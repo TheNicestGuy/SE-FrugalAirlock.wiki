@@ -46,6 +46,6 @@ Defines the role the block will serve within its airlock.
 
 * `OuterDoor`: **Required.** Same as `InnerDoor` except that it separates the Chamber from the Vacuum.
 
-* `PressureLight`: Optional. TODO
+* `PressureLight`: Optional. May be any type of lighting block. Changes color to indicate the pressure status in the chamber.
 
 * `VacuumBarometer`: **Required.** Must be an Air Vent. It faces into the Vacuum. The controller uses these to read the pressure in the Vacuum and otherwise does not affect them.
